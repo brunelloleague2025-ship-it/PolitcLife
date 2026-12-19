@@ -1,19 +1,16 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PoliticLife</title>
-
-  <!-- Icona per iPhone / iPad (Aggiungi a schermata Home) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="PoliticLife">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-</head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PoliticLife Italy — Simulatore Politico Italiano ed Europeo</title>
+
+  <!-- Icona per iPhone / iPad (verrà popolata con PNG generato dal logo PL) -->
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <meta name="apple-mobile-web-app-title" content="PoliticLife" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#143252" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700;6..72,800&family=Inter:wght@400;500;600;700&display=swap');
@@ -67,19 +64,33 @@
   </style>
 </head>
 <body>
-  <!-- Banner diagnostico solo per errori reali -->
   <div id="diagBanner" class="hidden fixed bottom-3 left-3 right-3 z-[90] max-w-4xl mx-auto rounded-2xl border border-rose-400 bg-rose-50 text-rose-950 px-4 py-3 text-xs font-mono shadow-lg"></div>
 
-  <!-- ===================================================================== -->
-  <!-- 1. TRAILER INIZIALE (COMPACT, SENZA BLOCCHI)                         -->
-  <!-- ===================================================================== -->
+  <!-- MODALE FINE CARRIERA -->
+  <div id="endModal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#143252]/80">
+    <div class="paper-card w-full max-w-lg rounded-3xl p-6 space-y-4">
+      <div class="text-xs uppercase tracking-[0.2em] text-[#b45309] font-bold">Esito del Mandato</div>
+      <h2 id="endTitle" class="font-editorial text-3xl font-bold text-[#143252]">Carriera Conclusa</h2>
+      <p id="endDesc" class="text-sm text-[#5a6270]"></p>
+      <div id="endStats" class="grid grid-cols-2 gap-2 text-xs"></div>
+      <div class="flex flex-wrap justify-end gap-2 pt-2">
+        <button type="button" data-action="continue-freeplay" class="px-4 py-2.5 rounded-xl border border-[#143252] text-[#143252] text-xs font-bold cursor-pointer">
+          Prosegui in modalità libera
+        </button>
+        <button type="button" data-action="reset-game" class="btn-navy px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+          Nuova Carriera
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TRAILER -->
   <div id="trailerOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#143252]/90">
     <div class="paper-card w-full max-w-3xl rounded-3xl overflow-hidden border-2 border-[#b45309]/40">
       <div class="relative bg-[#0f243b]">
         <canvas id="trailerCanvas" width="900" height="260" class="w-full h-52 sm:h-64 block"></canvas>
         <div class="absolute inset-0 bg-gradient-to-t from-[#0f243b] via-[#0f243b]/35 to-transparent flex flex-col justify-end p-5 sm:p-7">
           <div class="flex items-center gap-3.5">
-            <!-- Logo SVG Ufficiale PoliticLife Italy -->
             <svg width="58" height="58" viewBox="0 0 64 64" fill="none" aria-label="Logo PoliticLife Italy" class="shrink-0">
               <path d="M32 4L56 13V33C56 47.4 45.8 57.5 32 61C18.2 57.5 8 47.4 8 33V13L32 4Z" fill="#143252" stroke="#f59e0b" stroke-width="2.5"/>
               <rect x="16" y="46" width="10.6" height="4" fill="#009246"/>
@@ -117,9 +128,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 2. ONBOARDING INIZIALE                                                -->
-  <!-- ===================================================================== -->
+  <!-- 2. ONBOARDING -->
   <div id="onboardingOverlay" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#143252]/75 overflow-y-auto">
     <div class="paper-card w-full max-w-3xl rounded-3xl p-6 sm:p-7 space-y-5 my-auto">
       <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#ded9ce] pb-4">
@@ -170,7 +179,6 @@
         </div>
       </div>
 
-      <!-- Elenco cliccabile immediato dei partiti esistenti -->
       <div id="onbExistingPanel" class="hidden rounded-2xl border border-[#ded9ce] bg-[#faf9f6] p-3.5 space-y-2">
         <div class="text-xs font-bold text-[#143252]">Seleziona un partito esistente per le Primarie:</div>
         <div id="onbExistingList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-52 overflow-y-auto scroll-thin"></div>
@@ -205,9 +213,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 3. SHELL PRINCIPALE                                                   -->
-  <!-- ===================================================================== -->
+  <!-- 3. SHELL -->
   <div class="min-h-screen flex flex-col">
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#ded9ce] px-3 sm:px-6 py-2.5">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
@@ -239,7 +245,6 @@
     </header>
 
     <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 space-y-4">
-      <!-- Tab Bar -->
       <nav id="tabNav" class="flex flex-wrap gap-1.5">
         <button type="button" data-tab="overview" aria-selected="true" class="nav-tab px-3.5 py-2 rounded-xl border border-[#ded9ce] bg-white text-xs sm:text-sm font-semibold cursor-pointer">Panoramica</button>
         <button type="button" data-tab="signatures" aria-selected="false" class="nav-tab px-3.5 py-2 rounded-xl border border-[#ded9ce] bg-white text-xs sm:text-sm font-semibold cursor-pointer">Firme &amp; Lista</button>
@@ -252,10 +257,8 @@
         <button type="button" data-tab="saves" aria-selected="false" class="nav-tab px-3.5 py-2 rounded-xl border border-[#ded9ce] bg-white text-xs sm:text-sm font-semibold cursor-pointer">Salvataggi</button>
       </nav>
 
-      <!-- Toast -->
       <div id="toastBox" class="hidden rounded-xl border border-[#b45309]/40 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-[#92400e]"></div>
 
-      <!-- KPI -->
       <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
         <div class="paper-card rounded-2xl p-3.5"><div class="text-[11px] text-[#5a6270]">Consensi</div><div id="kpiVote" class="font-editorial text-2xl font-bold text-[#143252]">0.0%</div></div>
         <div class="paper-card rounded-2xl p-3.5"><div class="text-[11px] text-[#5a6270]">Firme</div><div id="kpiSigs" class="font-editorial text-2xl font-bold text-[#b45309]">0</div></div>
@@ -265,19 +268,22 @@
         <div class="paper-card rounded-2xl p-3.5"><div class="text-[11px] text-[#5a6270]">Azioni (PA)</div><div id="kpiAp" class="font-editorial text-2xl font-bold text-[#143252]">3/3</div></div>
       </section>
 
-      <!-- TAB 1: PANORAMICA -->
+      <!-- TAB 1 -->
       <section id="tab-overview" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-6 paper-card rounded-2xl p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-editorial text-2xl font-bold text-[#143252]">Quadro Politico 2026</h2>
-            <button type="button" data-action="advance-week" class="btn-gold px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Avanza Settimana</button>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-action="simulate-election" class="px-3 py-2 rounded-xl border border-[#143252] text-[#143252] text-xs font-bold cursor-pointer">Simula Elezioni</button>
+              <button type="button" data-action="advance-week" class="btn-gold px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Avanza Settimana</button>
+            </div>
           </div>
           <div id="partiesBox" class="space-y-2 text-xs"></div>
           <div id="logBox" class="rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3 text-xs text-[#5a6270] max-h-40 overflow-y-auto space-y-1"></div>
         </div>
         <div class="lg:col-span-6 paper-card rounded-2xl p-5 space-y-3">
           <h3 class="font-editorial text-xl font-bold text-[#143252]">Esecutivo, Crisi, Rimpasti &amp; Sfiducia</h3>
-          <div id="govBox" class="rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3.5 text-xs space-y-1"></div>
+          <div id="govBox" class="rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3.5 text-xs space-y-1.5"></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <select id="ministrySel" class="rounded-xl border border-[#ded9ce] bg-white px-3 py-2">
               <option value="economia">MEF / Economia</option>
@@ -288,7 +294,7 @@
             <select id="ministryPartySel" class="rounded-xl border border-[#ded9ce] bg-white px-3 py-2"></select>
           </div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <button type="button" data-action="reshuffle" class="btn-gold px-3.5 py-2 rounded-xl font-bold cursor-pointer">Rimpasto (-€25k)</button>
+            <button type="button" data-action="reshuffle" class="btn-gold px-3.5 py-2 rounded-xl font-bold cursor-pointer">Rimpasto</button>
             <button type="button" data-action="exit-party" class="px-3.5 py-2 rounded-xl border border-[#9f1239] text-[#9f1239] font-bold cursor-pointer">Uscita Partito</button>
             <button type="button" data-action="toggle-veto" class="px-3.5 py-2 rounded-xl border border-[#143252] text-[#143252] font-bold cursor-pointer">Veto Incrociato</button>
           </div>
@@ -299,7 +305,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: FIRME & LISTA -->
+      <!-- TAB 2 -->
       <section id="tab-signatures" class="hidden paper-card rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -319,7 +325,7 @@
         </div>
       </section>
 
-      <!-- TAB 3: COALIZIONI -->
+      <!-- TAB 3 -->
       <section id="tab-coalitions" class="hidden paper-card rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-editorial text-2xl font-bold text-[#143252]">Coalizioni, Affinità &amp; Patti</h2>
@@ -331,7 +337,7 @@
         <div id="coalList" class="space-y-3 text-xs"></div>
       </section>
 
-      <!-- TAB 4: PARLAMENTO & LEGGI -->
+      <!-- TAB 4 -->
       <section id="tab-parliament" class="hidden grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-7 paper-card rounded-2xl p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -359,7 +365,7 @@
         </div>
       </section>
 
-      <!-- TAB 5: EUROPA -->
+      <!-- TAB 5 -->
       <section id="tab-europe" class="hidden grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-8 paper-card rounded-2xl p-5 space-y-4">
           <h2 class="font-editorial text-2xl font-bold text-[#143252]">Gruppi Europei, 5 Circoscrizioni &amp; Preferenze</h2>
@@ -374,7 +380,7 @@
         </div>
       </section>
 
-      <!-- TAB 6: PRIMARIE & SCISSIONE -->
+      <!-- TAB 6 -->
       <section id="tab-party" class="hidden paper-card rounded-2xl p-5 space-y-4">
         <h2 class="font-editorial text-2xl font-bold text-[#143252]">Primarie &amp; Scissione</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -391,7 +397,7 @@
         </div>
       </section>
 
-      <!-- TAB 7: SONDAGGI & TV -->
+      <!-- TAB 7 -->
       <section id="tab-media" class="hidden grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-7 paper-card rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
@@ -413,7 +419,7 @@
         </div>
       </section>
 
-      <!-- TAB 8: LOBBY & DOSSIER -->
+      <!-- TAB 8 -->
       <section id="tab-lobby" class="hidden grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <div class="paper-card rounded-2xl p-5 space-y-3">
           <h2 class="font-editorial text-2xl font-bold text-[#143252]">Lobby &amp; Conferenza Stampa</h2>
@@ -426,7 +432,7 @@
         </div>
       </section>
 
-      <!-- TAB 9: SALVATAGGI -->
+      <!-- TAB 9 -->
       <section id="tab-saves" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
         <div class="lg:col-span-7 paper-card rounded-2xl p-5 space-y-2.5">
           <h2 class="font-editorial text-2xl font-bold text-[#143252]">Slot Multipli</h2>
@@ -449,8 +455,8 @@
     (() => {
       'use strict';
 
-      const AUTO_KEY = 'pl_italy_clean_auto_v1';
-      const SLOTS_KEY = 'pl_italy_clean_slots_v1';
+      const AUTO_KEY = 'pl_italy_full_auto_v1';
+      const SLOTS_KEY = 'pl_italy_full_slots_v1';
 
       const EU_GROUPS = [
         { id: 'epp', name: 'PPE — Partito Popolare Europeo', short: 'PPE', color: '#1d4ed8', leader: 'Manfred Weber', seats: 188, affinity: 55 },
@@ -469,6 +475,37 @@
         { id: 'su', name: 'Sud', seats: 18, mult: 1.04 },
         { id: 'is', name: 'Isole', seats: 8, mult: 0.96 },
       ];
+
+      function generateAppleTouchIcon() {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#143252';
+          ctx.fillRect(0, 0, 180, 180);
+
+          // Tricolore in basso
+          ctx.fillStyle = '#009246'; ctx.fillRect(28, 136, 41, 12);
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(69, 136, 42, 12);
+          ctx.fillStyle = '#ce2b37'; ctx.fillRect(111, 136, 41, 12);
+
+          // Bordo oro
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(10, 10, 160, 160);
+
+          // Sigla PL
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 72px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('PL', 90, 86);
+
+          const link = document.getElementById('appleTouchIcon');
+          if (link) link.href = canvas.toDataURL('image/png');
+        } catch (_) {}
+      }
 
       function makeParties() {
         return [
@@ -497,6 +534,18 @@
         return {
           year: 2026,
           week: 1,
+          electionWeek: 24,
+          careerStatus: 'active', // 'active' | 'freeplay' | 'victory_premier' | 'victory_eu' | 'defeat_scandal' | 'defeat_margin'
+          electoralThreshold: { singleParty: 3.0, coalitionMin: 10.0, majoritySeats: 201 },
+          crisis: { pressure: 0, daysInCrisis: 0, caretaker: false, deficitWeeks: 0 },
+          consultations: {
+            active: false,
+            roundsLeft: 0,
+            leadingCoalId: '',
+            externalIds: [],
+            offeredPrice: 20000,
+            seatsById: {},
+          },
           leader: direct2026 ? 'Lorenzo Riva' : 'Elena Conti',
           age: direct2026 ? 45 : 39,
           partyMode: direct2026 ? 'new' : 'signatures',
@@ -555,7 +604,7 @@
         el.textContent = msg;
         el.classList.remove('hidden');
         clearTimeout(el._t);
-        el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        el._t = setTimeout(() => el.classList.add('hidden'), 2800);
       }
 
       function stamp() {
@@ -574,7 +623,16 @@
       function loadAuto() {
         try {
           const raw = JSON.parse(localStorage.getItem(AUTO_KEY) || 'null');
-          if (raw && typeof raw === 'object') state = { ...makeState(false), ...raw };
+          if (raw && typeof raw === 'object') {
+            const base = makeState(false);
+            state = {
+              ...base,
+              ...raw,
+              electoralThreshold: { ...base.electoralThreshold, ...(raw.electoralThreshold || {}) },
+              crisis: { ...base.crisis, ...(raw.crisis || {}) },
+              consultations: { ...base.consultations, ...(raw.consultations || {}) },
+            };
+          }
         } catch (_) {}
       }
 
@@ -597,6 +655,99 @@
         return { sum, seats: Math.min(400, Math.round((sum / 100) * 400)) };
       }
 
+      function calcCoalitionSeatsWithExternal(coal) {
+        const sMap = state.consultations.seatsById || {};
+        if (!Object.keys(sMap).length) return coalSeats(coal).seats;
+        const memberSeats = coal.members.reduce((sum, id) => sum + (sMap[id] || 0), 0);
+        const extSeats = (state.consultations.externalIds || [])
+          .filter(id => !coal.members.includes(id))
+          .reduce((sum, id) => sum + (sMap[id] || 0), 0);
+        return memberSeats + extSeats;
+      }
+
+      function syncPartyRolesFromCoalitions() {
+        const gov = state.coalitions.find(c => c.isGov);
+        const govSet = new Set(gov ? gov.members : []);
+        state.parties.forEach(p => {
+          p.role = govSet.has(p.id) ? 'Governo' : (p.ideology < 40 ? 'Opposizione (Sinistra)' : 'Opposizione (Centro)');
+        });
+      }
+
+      function runNationalElection() {
+        const threshold = state.electoralThreshold.singleParty;
+        const eligible = state.parties.map(p => ({ ...p, validVote: p.vote >= threshold ? p.vote : 0 }));
+        const totalValid = eligible.reduce((acc, p) => acc + p.validVote, 0) || 1;
+
+        const seatsById = {};
+        eligible.forEach(p => { seatsById[p.id] = Math.round((p.validVote / totalValid) * 400); });
+        state.consultations.seatsById = seatsById;
+        state.consultations.externalIds = [];
+
+        const ranked = state.coalitions
+          .map(c => ({ coal: c, seats: c.members.reduce((sum, id) => sum + (seatsById[id] || 0), 0) }))
+          .sort((a, b) => b.seats - a.seats);
+
+        const winner = ranked[0];
+        state.coalitions.forEach(c => { c.isGov = false; });
+
+        if (winner && winner.seats >= state.electoralThreshold.majoritySeats) {
+          winner.coal.isGov = true;
+          state.confidenceOk = true;
+          state.crisis.caretaker = false;
+          state.consultations.active = false;
+          syncPartyRolesFromCoalitions();
+          state.log.unshift(`S${state.week}: elezioni concluse — maggioranza a ${winner.coal.name} (${winner.seats} seggi).`);
+          return { ok: true, seats: winner.seats, coalition: winner.coal.name };
+        }
+
+        state.confidenceOk = false;
+        state.crisis.caretaker = true;
+        state.crisis.pressure = Math.min(100, state.crisis.pressure + 20);
+        state.consultations.active = true;
+        state.consultations.roundsLeft = 3;
+        state.consultations.leadingCoalId = winner ? winner.coal.id : '';
+        state.log.unshift(`S${state.week}: parlamento appeso (${winner ? winner.seats : 0}/201). Aperte consultazioni.`);
+        return { ok: false, seats: winner ? winner.seats : 0, coalition: null };
+      }
+
+      function evaluateCareerEnd(postElection = false) {
+        if (state.careerStatus === 'freeplay') return;
+        const gov = state.coalitions.find(c => c.isGov);
+        const govSeats = gov ? calcCoalitionSeatsWithExternal(gov) : 0;
+        const lawsOk = state.lawHistory.filter(l => l.status === 'Promulgata').length;
+
+        let end = null;
+        if (state.gaffe >= 95 || state.crisis.deficitWeeks >= 2) {
+          end = { status: 'defeat_scandal', title: 'Collasso Istituzionale', desc: 'Gaffe insostenibili o deficit prolungato hanno interrotto la carriera.' };
+        } else if (postElection && state.vote < state.electoralThreshold.singleParty && !gov) {
+          end = { status: 'defeat_margin', title: 'Fuori dalla Rappresentanza', desc: 'Il tuo partito non ha superato la soglia elettorale né espresso un esecutivo.' };
+        } else if (gov && govSeats >= state.electoralThreshold.majoritySeats && state.credibility >= 65 && state.gaffe < 40) {
+          end = { status: 'victory_premier', title: 'Vittoria: Palazzo Chigi', desc: 'Hai consolidato una maggioranza stabile con credibilità elevata.' };
+        } else if (state.euSeats >= 12 && lawsOk >= 2) {
+          end = { status: 'victory_eu', title: 'Vittoria: Influenza Europea', desc: 'Hai costruito un peso decisivo tra Roma e Bruxelles.' };
+        }
+
+        if (end) {
+          state.careerStatus = end.status;
+          renderEndModal(end.title, end.desc);
+        }
+      }
+
+      function renderEndModal(title, desc) {
+        const m = document.getElementById('endModal');
+        if (!m) return;
+        document.getElementById('endTitle').textContent = title;
+        document.getElementById('endDesc').textContent = desc;
+        const lawsOk = state.lawHistory.filter(l => l.status === 'Promulgata').length;
+        document.getElementById('endStats').innerHTML = `
+          <div class="rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3">Consensi: <strong>${state.vote.toFixed(1)}%</strong></div>
+          <div class="rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3">Leggi promulgate: <strong>${lawsOk}</strong></div>
+          <div class="rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3">Seggi UE: <strong>${state.euSeats}</strong></div>
+          <div class="rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3">Settimana: <strong>S${state.week}</strong></div>
+        `;
+        m.classList.remove('hidden');
+      }
+
       function switchTab(tabId) {
         activeTab = tabId;
         document.querySelectorAll('#tabNav .nav-tab').forEach(btn => {
@@ -607,6 +758,20 @@
         });
         if (tabId === 'parliament') drawChamber();
         if (tabId === 'media') drawPolls();
+      }
+
+      function drawTrailer() {
+        const c = document.getElementById('trailerCanvas');
+        if (!c) return;
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#0f243b'); grad.addColorStop(1, '#1e3a5f');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.25)'; ctx.lineWidth = 2;
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath(); ctx.arc(w * 0.78, h * 0.55, 45 + i * 26, Math.PI, 0); ctx.stroke();
+        }
       }
 
       function openOnboarding() {
@@ -624,11 +789,8 @@
 
       function syncOnboardingUI() {
         const mode = document.getElementById('onbPartyMode').value;
-        const panel = document.getElementById('onbExistingPanel');
-        panel.classList.toggle('hidden', mode !== 'existing');
-
-        const listEl = document.getElementById('onbExistingList');
-        listEl.innerHTML = state.parties.map(p => {
+        document.getElementById('onbExistingPanel').classList.toggle('hidden', mode !== 'existing');
+        document.getElementById('onbExistingList').innerHTML = state.parties.map(p => {
           const sel = p.id === state.joinedPartyId;
           return `
             <button type="button" data-action="pick-existing" data-pid="${p.id}"
@@ -689,7 +851,7 @@
       }
 
       function render() {
-        document.getElementById('hdrMeta').textContent = `Anno ${state.year} · Sett. ${state.week} · ${state.track.toUpperCase()}`;
+        document.getElementById('hdrMeta').textContent = `Anno ${state.year} · Sett. ${state.week}/${state.electionWeek} · ${state.track.toUpperCase()}`;
         document.getElementById('hdrLeader').textContent = `${state.leader} (${state.age}a) · ${state.partyName}`;
         document.getElementById('kpiVote').textContent = `${state.vote.toFixed(1)}%`;
         document.getElementById('kpiSigs').textContent = state.signatures.toLocaleString('it-IT');
@@ -698,20 +860,51 @@
         document.getElementById('kpiGaffe').textContent = `${Math.round(state.gaffe)}%`;
         document.getElementById('kpiAp').textContent = `${state.ap}/3`;
 
-        document.getElementById('partiesBox').innerHTML = state.parties.map(p => `
-          <div class="flex items-center justify-between rounded-xl border border-[#ded9ce] bg-[#faf9f6] px-3 py-2">
-            <div><strong class="text-[#143252]">${p.name}</strong> · <span class="text-[#5a6270]">${p.leader}</span></div>
-            <span class="font-bold">${p.vote.toFixed(1)}% · ${p.role}</span>
-          </div>
-        `).join('');
+        document.getElementById('partiesBox').innerHTML = state.parties.map(p => {
+          const under = p.vote < state.electoralThreshold.singleParty;
+          return `
+            <div class="flex items-center justify-between rounded-xl border border-[#ded9ce] bg-[#faf9f6] px-3 py-2">
+              <div><strong class="text-[#143252]">${p.name}</strong> · <span class="text-[#5a6270]">${p.leader}</span></div>
+              <span class="font-bold">${p.vote.toFixed(1)}% · ${p.role}${under ? ' · <span class="text-[#9f1239]">sotto soglia</span>' : ''}</span>
+            </div>
+          `;
+        }).join('');
         document.getElementById('logBox').innerHTML = state.log.map(x => `<div>• ${x}</div>`).join('');
 
         const gov = state.coalitions.find(c => c.isGov) || state.coalitions[0];
-        const gs = gov ? coalSeats(gov) : { sum: 0, seats: 0 };
-        document.getElementById('govBox').innerHTML = `
-          <div>Governo: <strong>${gov ? gov.name : 'Nessuno'}</strong> (${gs.seats} seggi) · Fiducia: <strong>${state.confidenceOk ? 'OK' : 'In verifica'}</strong></div>
-          <div>Veto incrociato: <strong>${state.crossVeto ? 'ATTIVO' : 'No'}</strong> · MEF: <strong>${state.ministries.economia}</strong> · Interno: <strong>${state.ministries.interno}</strong></div>
+        const gs = gov ? calcCoalitionSeatsWithExternal(gov) : 0;
+        const reshuffleCost = state.crisis.pressure >= 50 ? 35000 : 25000;
+        const govBox = document.getElementById('govBox');
+        govBox.innerHTML = `
+          <div>Governo: <strong>${gov ? gov.name : 'Nessuno'}</strong> (${gs}/201 seggi) · Stato: <strong>${state.crisis.caretaker ? 'Affari correnti' : (state.confidenceOk ? 'Fiducia OK' : 'In verifica')}</strong></div>
+          <div>Pressione crisi: <strong>${Math.round(state.crisis.pressure)}%</strong> · Veto: <strong>${state.crossVeto ? 'ATTIVO' : 'No'}</strong> · MEF: <strong>${state.ministries.economia}</strong></div>
         `;
+
+        if (state.consultations.active) {
+          const lead = state.coalitions.find(c => c.id === state.consultations.leadingCoalId) || state.coalitions[0];
+          const curSeats = lead ? calcCoalitionSeatsWithExternal(lead) : 0;
+          const externalCandidates = state.parties.filter(p => lead && !lead.members.includes(p.id) && (state.consultations.seatsById[p.id] || 0) > 0);
+          govBox.innerHTML += `
+            <div class="mt-2 pt-2 border-t border-[#ded9ce] space-y-2">
+              <div class="font-bold text-[#9f1239]">Consultazioni aperte (${state.consultations.roundsLeft} giri) — ${curSeats}/201 seggi</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${externalCandidates.map(p => {
+                  const isExt = state.consultations.externalIds.includes(p.id);
+                  const pts = state.consultations.seatsById[p.id] || 0;
+                  return `<button type="button" data-action="toggle-external" data-pid="${p.id}" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${isExt ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white border-[#143252] text-[#143252]'}">${p.name} (+${pts})${isExt ? ' ✓' : ''}</button>`;
+                }).join('') || '<span class="text-[#5a6270]">Nessun partito esterno sopra soglia.</span>'}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-action="close-consultations" class="btn-navy px-3 py-1.5 rounded-lg font-bold cursor-pointer">Chiedi Fiducia</button>
+                <button type="button" data-action="snap-election" class="btn-burgundy px-3 py-1.5 rounded-lg font-bold cursor-pointer">Voto Anticipato</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const reshBtn = document.querySelector('[data-action="reshuffle"]');
+        if (reshBtn) reshBtn.textContent = `Rimpasto (-€${Math.round(reshuffleCost / 1000)}k)`;
+
         document.getElementById('ministryPartySel').innerHTML = state.parties.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
 
         document.getElementById('barS1').style.width = `${Math.min(100, (state.signatures / 500) * 100)}%`;
@@ -742,74 +935,33 @@
         document.getElementById('lawOutcome').textContent = state.law.outcome;
         document.getElementById('lawHistory').innerHTML = state.lawHistory.map(l => `<div class="rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-2.5"><strong>${l.title}</strong> · ${l.status} (${l.yes}% sì)</div>`).join('') || '<div class="text-[#5a6270]">Nessuna legge promulgata.</div>';
 
-        // Europa
         const curC = EU_CONST.find(c => c.id === state.euConstId) || EU_CONST[0];
-        document.getElementById('euConstTabs').innerHTML = EU_CONST.map(c => `
-          <button type="button" data-action="eu-const" data-cid="${c.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${c.id === curC.id ? 'bg-[#143252] text-white' : 'border border-[#ded9ce] bg-[#faf9f6]'}">${c.name} (${c.seats})</button>
-        `).join('');
+        document.getElementById('euConstTabs').innerHTML = EU_CONST.map(c => `<button type="button" data-action="eu-const" data-cid="${c.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${c.id === curC.id ? 'bg-[#143252] text-white' : 'border border-[#ded9ce] bg-[#faf9f6]'}">${c.name} (${c.seats})</button>`).join('');
         const prefs = state.euPrefs[curC.id] || [];
-        document.getElementById('euPrefsBox').innerHTML = prefs.map((cand, i) => `
-          <div class="rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3 space-y-1.5">
-            <div class="font-bold text-[#143252]">${cand.name}</div>
-            <div class="text-[#5a6270]">Preferenze: ${cand.prefs.toLocaleString('it-IT')}</div>
-            <button type="button" data-action="eu-pref" data-idx="${i}" class="btn-gold px-2.5 py-1 rounded-lg font-bold cursor-pointer">+1.500 (-€6k)</button>
-          </div>
-        `).join('');
+        document.getElementById('euPrefsBox').innerHTML = prefs.map((cand, i) => `<div class="rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3 space-y-1.5"><div class="font-bold text-[#143252]">${cand.name}</div><div class="text-[#5a6270]">Preferenze: ${cand.prefs.toLocaleString('it-IT')}</div><button type="button" data-action="eu-pref" data-idx="${i}" class="btn-gold px-2.5 py-1 rounded-lg font-bold cursor-pointer">+1.500 (-€6k)</button></div>`).join('');
         document.getElementById('euGroupsBox').innerHTML = EU_GROUPS.map(g => {
           const active = g.id === state.euGroupId;
-          return `
-            <div class="rounded-2xl border ${active ? 'border-[#143252] bg-blue-50/50' : 'border-[#ded9ce] bg-[#faf9f6]'} p-3 space-y-1">
-              <div class="flex items-center justify-between"><strong>${g.name}</strong><span class="px-2 py-0.5 rounded text-[10px] font-bold text-white" style="background:${g.color}">${g.short}</span></div>
-              <div class="text-[11px] text-[#5a6270]">Capogruppo: ${g.leader} · ${g.seats} seggi</div>
-              <button type="button" data-action="eu-pick" data-gid="${g.id}" class="px-2.5 py-1 rounded-lg font-bold cursor-pointer ${active ? 'bg-[#143252] text-white' : 'border border-[#143252] text-[#143252]'}">${active ? 'Affiliato ✓' : 'Scegli Gruppo'}</button>
-            </div>
-          `;
+          return `<div class="rounded-2xl border ${active ? 'border-[#143252] bg-blue-50/50' : 'border-[#ded9ce] bg-[#faf9f6]'} p-3 space-y-1"><div class="flex items-center justify-between"><strong>${g.name}</strong><span class="px-2 py-0.5 rounded text-[10px] font-bold text-white" style="background:${g.color}">${g.short}</span></div><div class="text-[11px] text-[#5a6270]">Capogruppo: ${g.leader} · ${g.seats} seggi</div><button type="button" data-action="eu-pick" data-gid="${g.id}" class="px-2.5 py-1 rounded-lg font-bold cursor-pointer ${active ? 'bg-[#143252] text-white' : 'border border-[#143252] text-[#143252]'}">${active ? 'Affiliato ✓' : 'Scegli Gruppo'}</button></div>`;
         }).join('');
         const chosenG = EU_GROUPS.find(g => g.id === state.euGroupId) || EU_GROUPS[1];
         const totalPrefs = Object.values(state.euPrefs).flat().reduce((a, x) => a + x.prefs, 0);
-        document.getElementById('euSummary').innerHTML = `
-          <div>Gruppo: <strong>${chosenG.name}</strong></div>
-          <div>Circoscrizione: <strong>${curC.name}</strong></div>
-          <div>Preferenze totali: <strong>${totalPrefs.toLocaleString('it-IT')}</strong></div>
-          <div>Seggi UE stimati: <strong>${state.euSeats}</strong></div>
-        `;
+        document.getElementById('euSummary').innerHTML = `<div>Gruppo: <strong>${chosenG.name}</strong></div><div>Circoscrizione: <strong>${curC.name}</strong></div><div>Preferenze totali: <strong>${totalPrefs.toLocaleString('it-IT')}</strong></div><div>Seggi UE stimati: <strong>${state.euSeats}</strong></div>`;
 
-        // Lobby & Dossier
-        document.getElementById('lobbyBox').innerHTML = state.lobbies.map((l, i) => `
-          <div class="flex items-center justify-between rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3">
-            <div><strong>${l.name}</strong> · +€${Math.round(l.cash / 1000)}k</div>
-            <button type="button" data-action="lobby-use" data-idx="${i}" class="btn-navy px-3 py-1 rounded-lg font-bold cursor-pointer">${l.active ? 'Attiva' : 'Attiva'}</button>
-          </div>
-        `).join('');
-        document.getElementById('dossierBox').innerHTML = state.dossiers.map((d, i) => `
-          <div class="flex items-center justify-between rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3">
-            <div><strong>${d.title}</strong> · Rischio ${d.risk}%</div>
-            <button type="button" data-action="dos-fix" data-idx="${i}" class="px-3 py-1 rounded-lg border border-[#9f1239] text-[#9f1239] font-bold cursor-pointer">${d.fixed ? 'Chiuso' : 'Gestisci (-€20k)'}</button>
-          </div>
-        `).join('');
+        document.getElementById('lobbyBox').innerHTML = state.lobbies.map((l, i) => `<div class="flex items-center justify-between rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3"><div><strong>${l.name}</strong> · +€${Math.round(l.cash / 1000)}k</div><button type="button" data-action="lobby-use" data-idx="${i}" class="btn-navy px-3 py-1 rounded-lg font-bold cursor-pointer">${l.active ? 'Attiva ✓' : 'Attiva'}</button></div>`).join('');
+        document.getElementById('dossierBox').innerHTML = state.dossiers.map((d, i) => `<div class="flex items-center justify-between rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3"><div><strong>${d.title}</strong> · Rischio ${d.risk}%</div><button type="button" data-action="dos-fix" data-idx="${i}" class="px-3 py-1 rounded-lg border border-[#9f1239] text-[#9f1239] font-bold cursor-pointer">${d.fixed ? 'Chiuso' : 'Gestisci (-€20k)'}</button></div>`).join('');
+        document.getElementById('ivLog').innerHTML = state.ivLog.map(x => `<div>• ${x}</div>`).join('');
 
-        // Slots
         const slots = readSlots();
         document.getElementById('slotsBox').innerHTML = [0, 1, 2].map(i => {
           const s = slots[i];
-          return `
-            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3">
-              <div><strong>Slot ${i + 1}</strong> · ${s ? `${s.leader} · ${s.partyName} · S${s.week}` : 'Vuoto'}</div>
-              <div class="flex gap-1.5">
-                <button type="button" data-action="slot-save" data-idx="${i}" class="btn-navy px-2.5 py-1 rounded-lg font-bold cursor-pointer">Salva</button>
-                <button type="button" data-action="slot-load" data-idx="${i}" class="px-2.5 py-1 rounded-lg border border-[#143252] font-bold cursor-pointer">Carica</button>
-                <button type="button" data-action="slot-del" data-idx="${i}" class="px-2.5 py-1 rounded-lg border border-rose-300 text-[#9f1239] font-bold cursor-pointer">Elimina</button>
-              </div>
-            </div>
-          `;
+          return `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#ded9ce] bg-[#faf9f6] p-3"><div><strong>Slot ${i + 1}</strong> · ${s ? `${s.leader} · ${s.partyName} · S${s.week}` : 'Vuoto'}</div><div class="flex gap-1.5"><button type="button" data-action="slot-save" data-idx="${i}" class="btn-navy px-2.5 py-1 rounded-lg font-bold cursor-pointer">Salva</button><button type="button" data-action="slot-load" data-idx="${i}" class="px-2.5 py-1 rounded-lg border border-[#143252] font-bold cursor-pointer">Carica</button><button type="button" data-action="slot-del" data-idx="${i}" class="px-2.5 py-1 rounded-lg border border-rose-300 text-[#9f1239] font-bold cursor-pointer">Elimina</button></div></div>`;
         }).join('');
 
         if (activeTab === 'parliament') drawChamber();
         if (activeTab === 'media') drawPolls();
       }
 
-      // Delega eventi globale (un solo listener document-level)
-      document.addEventListener('click', e => {
+      document.addEventListener('click', async e => {
         try {
           const tabBtn = e.target.closest('#tabNav .nav-tab[data-tab]');
           if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
@@ -818,6 +970,11 @@
           if (!el) return;
           const act = el.dataset.action;
 
+          if (act === 'continue-freeplay') {
+            state.careerStatus = 'freeplay';
+            document.getElementById('endModal').classList.add('hidden');
+            saveAuto(); toast('Modalità libera attiva.'); return;
+          }
           if (act === 'open-onboarding') { openOnboarding(); return; }
           if (act === 'close-onboarding') { closeOnboarding(); return; }
           if (act === 'enter-2026-direct') {
@@ -849,13 +1006,73 @@
           if (act === 'quick-save') { saveAuto(); toast('Salvataggio aggiornato.'); return; }
           if (act === 'reset-game') {
             try { localStorage.removeItem(AUTO_KEY); } catch (_) {}
+            document.getElementById('endModal').classList.add('hidden');
             state = makeState(false); render(); openOnboarding(); toast('Reset completato.'); return;
+          }
+          if (act === 'simulate-election') {
+            const res = runNationalElection();
+            toast(res.ok ? `Maggioranza: ${res.coalition} (${res.seats})` : 'Consultazioni aperte.');
+            evaluateCareerEnd(true); saveAuto(); render(); return;
           }
           if (act === 'advance-week') {
             state.week += 1; state.ap = 3; state.funds += 12000; state.gaffe = Math.max(0, state.gaffe - 4);
+            let deltaP = -3;
+            if (state.gaffe > 45) deltaP += 8;
+            if (state.crossVeto) deltaP += 7;
+            if (!state.confidenceOk) deltaP += 10;
+            state.crisis.pressure = Math.max(0, Math.min(100, state.crisis.pressure + deltaP));
+            state.crisis.deficitWeeks = state.funds < -50000 ? state.crisis.deficitWeeks + 1 : 0;
+            if (state.crisis.pressure >= 80) state.crisis.caretaker = true;
             state.pollHistory.push({ w: state.week, p: Number(state.vote.toFixed(1)), dn: 26.4, ap: 20.5 });
             state.log.unshift(`S${state.week}: nuova settimana (+€12k).`);
+
+            let postElection = false;
+            if (state.week === state.electionWeek) {
+              runNationalElection();
+              state.electionWeek += 24;
+              postElection = true;
+            }
+            evaluateCareerEnd(postElection);
             saveAuto(); render(); return;
+          }
+          if (act === 'toggle-external') {
+            const pid = el.dataset.pid;
+            const arr = state.consultations.externalIds;
+            const idx = arr.indexOf(pid);
+            if (idx >= 0) { arr.splice(idx, 1); }
+            else {
+              if (state.funds < state.consultations.offeredPrice) { toast('Fondi insufficienti per appoggio esterno.'); return; }
+              state.funds -= state.consultations.offeredPrice;
+              arr.push(pid);
+              state.credibility = Math.max(0, state.credibility - 2);
+            }
+            saveAuto(); render(); return;
+          }
+          if (act === 'close-consultations') {
+            const lead = state.coalitions.find(c => c.id === state.consultations.leadingCoalId);
+            const seats = lead ? calcCoalitionSeatsWithExternal(lead) : 0;
+            if (lead && seats >= state.electoralThreshold.majoritySeats) {
+              state.coalitions.forEach(c => { c.isGov = false; });
+              lead.isGov = true; state.confidenceOk = true; state.crisis.caretaker = false;
+              state.consultations.active = false;
+              state.crisis.pressure = Math.min(100, state.crisis.pressure + 10);
+              syncPartyRolesFromCoalitions();
+              state.log.unshift(`S${state.week}: fiducia ottenuta con appoggio esterno (${seats} seggi).`);
+              toast(`Governo formato (${seats} seggi).`);
+            } else {
+              state.consultations.roundsLeft -= 1;
+              state.credibility = Math.max(0, state.credibility - 4);
+              state.crisis.pressure = Math.min(100, state.crisis.pressure + 12);
+              toast(state.consultations.roundsLeft <= 0 ? 'Consultazioni fallite: sciogli le Camere.' : `Mancano ${state.electoralThreshold.majoritySeats - seats} seggi.`);
+            }
+            evaluateCareerEnd(false); saveAuto(); render(); return;
+          }
+          if (act === 'snap-election') {
+            state.week += 2; state.consultations.active = false; state.consultations.externalIds = [];
+            state.credibility = Math.max(0, state.credibility - 5);
+            const res = runNationalElection();
+            toast(res.ok ? `Nuova maggioranza: ${res.coalition} (${res.seats})` : 'Nuovo parlamento appeso.');
+            evaluateCareerEnd(true); saveAuto(); render(); return;
           }
           if (act === 'collect-sigs') {
             if (state.ap <= 0) { toast('PA esauriti.'); return; }
@@ -867,38 +1084,41 @@
             state.coalitions.push({ id: `c_${Date.now()}`, name, members: ['ap'], cohesion: 64, pact: false, isGov: false });
             document.getElementById('newCoalName').value = ''; saveAuto(); render(); return;
           }
-          if (act === 'coal-pact') {
-            const c = state.coalitions[Number(el.dataset.idx)]; if (c) c.pact = !c.pact; saveAuto(); render(); return;
-          }
-          if (act === 'coal-del') {
-            state.coalitions.splice(Number(el.dataset.idx), 1); saveAuto(); render(); return;
-          }
+          if (act === 'coal-pact') { const c = state.coalitions[Number(el.dataset.idx)]; if (c) c.pact = !c.pact; saveAuto(); render(); return; }
+          if (act === 'coal-del') { state.coalitions.splice(Number(el.dataset.idx), 1); saveAuto(); render(); return; }
           if (act === 'reshuffle') {
-            if (state.funds < 25000) { toast('Fondi insufficienti.'); return; }
-            state.funds -= 25000;
+            const cost = state.crisis.pressure >= 50 ? 35000 : 25000;
+            if (state.funds < cost) { toast('Fondi insufficienti.'); return; }
+            state.funds -= cost;
             const m = document.getElementById('ministrySel').value;
             const p = state.parties.find(x => x.id === document.getElementById('ministryPartySel').value);
             if (p) state.ministries[m] = p.name;
+            state.crisis.pressure = Math.max(0, state.crisis.pressure - 18);
             state.log.unshift(`S${state.week}: rimpasto su ${m}.`); saveAuto(); render(); return;
           }
           if (act === 'exit-party') {
             const gov = state.coalitions.find(c => c.isGov);
-            if (gov && gov.members.length > 1) { gov.members.pop(); state.confidenceOk = false; state.log.unshift(`S${state.week}: uscita da coalizione di governo.`); }
+            if (gov && gov.members.length > 1) {
+              gov.members.pop(); state.confidenceOk = false; state.crisis.pressure = Math.min(100, state.crisis.pressure + 20);
+              syncPartyRolesFromCoalitions();
+              state.log.unshift(`S${state.week}: uscita da coalizione di governo.`);
+            } else { toast('Nessun margine di uscita.'); }
             saveAuto(); render(); return;
           }
           if (act === 'toggle-veto') { state.crossVeto = !state.crossVeto; saveAuto(); render(); return; }
           if (act === 'constructive-noconf') {
             const opp = state.coalitions.find(c => !c.isGov);
             const gov = state.coalitions.find(c => c.isGov);
-            if (opp && gov && coalSeats(opp).seats >= coalSeats(gov).seats) {
-              gov.isGov = false; opp.isGov = true; state.confidenceOk = true;
+            if (opp && gov && calcCoalitionSeatsWithExternal(opp) >= calcCoalitionSeatsWithExternal(gov)) {
+              gov.isGov = false; opp.isGov = true; state.confidenceOk = true; state.crisis.caretaker = false;
+              syncPartyRolesFromCoalitions();
               const pr = document.getElementById('noConfPremier').value.trim() || state.leader;
               state.log.unshift(`S${state.week}: sfiducia costruttiva OK — Premier ${pr}.`);
               toast(`Nuovo esecutivo: ${pr}.`);
             } else { toast('Sfiducia costruttiva respinta.'); }
             saveAuto(); render(); return;
           }
-          if (act === 'law-committee') { state.law.title = document.getElementById('lawTitle').value.trim() || state.law.title; state.law.secret = document.getElementById('lawSecret').checked; state.law.stage = 'Commissione'; state.law.outcome = 'In esame in Commissione.'; saveAuto(); render(); return; }
+          if (act === 'law-committee') { state.law.title = document.getElementById('lawTitle').value.trim() || state.law.title; state.law.secret = document.getElementById('lawSecret').checked; state.law.stage = 'Commissione'; state.law.cam = null; state.law.sen = null; state.law.outcome = 'In esame in Commissione.'; saveAuto(); render(); return; }
           if (act === 'law-amend') { state.law.coverage = Math.min(100, state.law.coverage + 14); state.law.outcome = `Copertura al ${state.law.coverage}%.`; saveAuto(); render(); return; }
           if (act === 'law-camera') {
             let yes = 44 + state.credibility * 0.2 + (state.law.coverage - 50) * 0.25 - (state.crossVeto ? 10 : 0);
@@ -911,22 +1131,20 @@
             let yes = 43 + state.credibility * 0.2 - state.law.navette * 3;
             yes = Math.max(18, Math.min(90, Math.round(yes)));
             if (yes > 50) { state.law.sen = true; state.law.stage = 'Conforme'; state.law.outcome = `Senato: ${yes}% sì — testo conforme.`; }
-            else { state.law.navette += 1; state.law.cam = null; state.law.stage = 'Navetta'; state.law.outcome = `Navetta #${state.law.navette} verso la Camera.`; }
+            else { state.law.navette += 1; state.law.cam = false; state.law.sen = false; state.law.stage = 'Navetta'; state.law.outcome = `Navetta #${state.law.navette}: torna alla Camera.`; }
             saveAuto(); render(); return;
           }
           if (act === 'law-promulgate') {
             if (state.law.cam && state.law.sen && state.law.coverage >= 60) {
-              state.law.stage = 'Promulgata';
-              state.lawHistory.unshift({ title: state.law.title, status: 'Promulgata', yes: 62 });
-              state.law.outcome = 'Legge promulgata.';
+              state.law.stage = 'Promulgata'; state.lawHistory.unshift({ title: state.law.title, status: 'Promulgata', yes: 62 }); state.law.outcome = 'Legge promulgata.';
+              evaluateCareerEnd(false);
             } else { state.law.stage = 'Rinviata'; state.law.outcome = 'Rinviata: servono Camera, Senato e copertura >=60%.'; }
             saveAuto(); render(); return;
           }
           if (act === 'eu-const') { state.euConstId = el.dataset.cid; saveAuto(); render(); return; }
           if (act === 'eu-pref') {
             if (state.funds < 6000) { toast('Servono €6k.'); return; }
-            state.funds -= 6000;
-            const arr = state.euPrefs[state.euConstId];
+            state.funds -= 6000; const arr = state.euPrefs[state.euConstId];
             if (arr && arr[Number(el.dataset.idx)]) arr[Number(el.dataset.idx)].prefs += 1500;
             saveAuto(); render(); return;
           }
@@ -938,7 +1156,7 @@
             state.euSeats = Math.max(1, Math.round((state.vote / 100) * 76 * c.mult));
             state.vote = Math.min(45, state.vote + 1.0);
             state.log.unshift(`S${state.week}: stima ${state.euSeats} seggi UE (${c.name}).`);
-            saveAuto(); render(); return;
+            evaluateCareerEnd(false); saveAuto(); render(); return;
           }
           if (act === 'run-primaries') {
             if (state.credibility < 55) { toast('Serve 55% credibilità.'); return; }
@@ -947,8 +1165,10 @@
           }
           if (act === 'split-party') {
             const n = document.getElementById('splitName').value.trim() || 'Nuovo Polo';
-            state.partyName = n; state.vote = Math.max(1.2, state.vote * 0.7); state.log.unshift(`S${state.week}: fondato ${n}.`);
-            saveAuto(); render(); return;
+            const newVote = Math.max(1.2, Number((state.vote * 0.7).toFixed(1)));
+            state.partyName = n; state.vote = newVote;
+            state.parties.push({ id: `sp_${Date.now()}`, name: n, leader: state.leader, role: 'Opposizione (Centro)', vote: newVote, ideology: 50 });
+            state.log.unshift(`S${state.week}: fondato ${n}.`); saveAuto(); render(); toast(`Fondato ${n}.`); return;
           }
           if (act === 'poll-buy') {
             if (state.funds < 15000) { toast('Servono €15k.'); return; }
@@ -957,7 +1177,7 @@
           }
           if (act === 'iv-fmt') { state.ivFmt = el.dataset.fmt; toast(`Formato: ${state.ivFmt}`); return; }
           if (act === 'iv-prudent') { state.vote = Math.min(45, state.vote + 0.4); state.ivLog.unshift(`S${state.week} ${state.ivFmt}: +0.4%.`); saveAuto(); render(); return; }
-          if (act === 'iv-attack') { state.vote = Math.min(45, state.vote + 1.3); state.gaffe = Math.min(100, state.gaffe + 11); state.ivLog.unshift(`S${state.week} ${state.ivFmt}: +1.3%, +11% gaffe.`); saveAuto(); render(); return; }
+          if (act === 'iv-attack') { state.vote = Math.min(45, state.vote + 1.3); state.gaffe = Math.min(100, state.gaffe + 11); state.ivLog.unshift(`S${state.week} ${state.ivFmt}: +1.3%, +11% gaffe.`); evaluateCareerEnd(false); saveAuto(); render(); return; }
           if (act === 'press-conf') {
             if (state.funds < 12000) { toast('Servono €12k.'); return; }
             state.funds -= 12000; state.gaffe = Math.max(0, state.gaffe - 10); saveAuto(); render(); return;
@@ -972,22 +1192,19 @@
             if (d && !d.fixed && state.funds >= 20000) { state.funds -= 20000; d.fixed = true; d.risk = 8; }
             saveAuto(); render(); return;
           }
-          if (act === 'slot-save') {
-            const slots = readSlots(); slots[Number(el.dataset.idx)] = JSON.parse(JSON.stringify(state)); writeSlots(slots); toast('Slot salvato.'); render(); return;
-          }
-          if (act === 'slot-load') {
-            const s = readSlots()[Number(el.dataset.idx)]; if (s) { state = { ...makeState(false), ...s }; saveAuto(); render(); toast('Slot caricato.'); } return;
-          }
-          if (act === 'slot-del') {
-            const slots = readSlots(); slots[Number(el.dataset.idx)] = null; writeSlots(slots); render(); return;
-          }
+          if (act === 'slot-save') { const slots = readSlots(); slots[Number(el.dataset.idx)] = JSON.parse(JSON.stringify(state)); writeSlots(slots); toast('Slot salvato.'); render(); return; }
+          if (act === 'slot-load') { const s = readSlots()[Number(el.dataset.idx)]; if (s) { state = { ...makeState(false), ...s }; saveAuto(); render(); toast('Slot caricato.'); } return; }
+          if (act === 'slot-del') { const slots = readSlots(); slots[Number(el.dataset.idx)] = null; writeSlots(slots); render(); return; }
           if (act === 'json-export') {
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob); const a = document.createElement('a');
             a.href = url; a.download = 'politiclife-italy.json'; a.click(); URL.revokeObjectURL(url); return;
           }
           if (act === 'json-copy') {
-            const area = document.getElementById('jsonArea'); area.value = JSON.stringify(state, null, 2); area.select(); document.execCommand('copy'); toast('JSON copiato.'); return;
+            const area = document.getElementById('jsonArea'); const text = JSON.stringify(state, null, 2); area.value = text;
+            try { if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text); else { area.select(); document.execCommand('copy'); } toast('JSON copiato.'); }
+            catch (_) { area.select(); toast('Seleziona e copia il JSON.'); }
+            return;
           }
           if (act === 'json-apply') {
             try { state = { ...makeState(false), ...JSON.parse(document.getElementById('jsonArea').value) }; saveAuto(); render(); toast('JSON applicato.'); }
@@ -1003,7 +1220,9 @@
       });
 
       try {
+        generateAppleTouchIcon();
         loadAuto();
+        drawTrailer();
         syncOnboardingUI();
         render();
       } catch (err) { showDiag(err); }
